@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>TaskPulse.AI — AI Personal Productivity Orchestrator</title>
+    <meta name="description" content="TaskPulse.AI is an AI-powered personal productivity assistant that helps you organize your day, prioritize tasks with AI, and create smart schedules based on your daily routine." />
+    <meta name="keywords" content="AI productivity, task manager, smart scheduler, AI assistant, study planner, task priority" />
+    <meta name="author" content="TaskPulse AI Team" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TaskPulse.AI — AI Personal Productivity Orchestrator" />
+    <meta property="og:description" content="Organize your day with AI-powered task scheduling and priority management." />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon — Lightning Bolt Emoji SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+
+    <!-- Google Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of unstyled content -->
+    <style>
+      html { background-color: #020817; }
+      body { visibility: hidden; }
+    </style>
+    <script>
+      // Make body visible once fonts are loaded (prevents FOUC)
+      document.fonts.ready.then(() => {
+        document.body.style.visibility = 'visible';
+      });
+      // Fallback: always show after 500ms
+      setTimeout(() => { document.body.style.visibility = 'visible'; }, 500);
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
