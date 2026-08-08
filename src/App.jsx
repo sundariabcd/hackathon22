@@ -83,11 +83,36 @@ export default function App() {
     setCurrentPage('home');
   };
 
-  const handleRegister = (newUserData) => {
-    setUser(prev => ({ ...prev, ...newUserData }));
-    setIsAuthenticated(true);
-    setCurrentPage('home');
-  };
+  const handleRegister = async (newUserData) => {
+    try {
+        const response = await fetch('http://localhost:8000/api/auth/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(newUserData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || 'Signup failed');
+        }
+
+        // Use the user returned by the backend
+        setUser(prev => ({
+            ...prev,
+            ...data.user
+        }));
+
+        setIsAuthenticated(true);
+        setCurrentPage('home');
+
+    } catch (error) {
+        console.error('Signup error:', error);
+        alert('Signup failed: ' + error.message);
+    }
+};
 
   const handleLogout = () => {
     setIsAuthenticated(false);
